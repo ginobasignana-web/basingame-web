@@ -206,59 +206,8 @@
 }
 @media (max-width:860px){.pb-sec{grid-template-columns:1fr;gap:34px;margin-top:56px}}
 
-/* ── la pizarra de prueba ──
-   Se ve como el programa, no como un recuadro de pagina web: barra oscura
-   arriba, la cancha blanca en el medio, el renglon de ayuda abajo. */
-.pzd{border:1px solid var(--line);border-radius:10px;overflow:hidden;
-  background:var(--card);margin:30px 0 0}
-.pzd-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;
-  padding:9px 11px;background:var(--card2);border-bottom:1px solid var(--line)}
-.pzd-bar button{font:inherit;font-size:11px;font-weight:600;letter-spacing:.07em;
-  color:var(--fg2);background:transparent;border:1px solid transparent;
-  border-radius:5px;padding:6px 11px;cursor:pointer;white-space:nowrap;
-  transition:background .14s,color .14s,border-color .14s}
-.pzd-bar button:hover{color:var(--fg);background:var(--hl)}
-.pzd-bar button.on{color:var(--gold);border-color:rgba(200,167,77,.45);
-  background:rgba(200,167,77,.1)}
-.pzd-bar .pzd-sep{width:1px;align-self:stretch;background:var(--line);margin:0 6px}
-.pzd-bar .pzd-sis{color:var(--gold)}
-/* En la cancha fija las herramientas van apagadas. Un boton que se aprieta y
-   no hace nada se lee como que la pagina esta rota; uno gris dice que ahi no
-   va. */
-.pzd-bar button[disabled]{opacity:.32;cursor:not-allowed}
-.pzd-bar button[disabled]:hover{background:transparent;color:var(--fg2)}
-/* El pie lleva las tres canchas a la izquierda y lo que se hace con ellas a
-   la derecha: lo que se elige de un lado, lo que se ejecuta del otro. */
-.pzd-pie{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  justify-content:space-between;padding:9px 11px;
-  background:var(--card2);border-top:1px solid var(--line)}
-.pzd-cuadros,.pzd-acc{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
-.pzd-pie button{font:inherit;font-size:11px;font-weight:600;letter-spacing:.07em;
-  color:var(--fg2);background:transparent;border:1px solid transparent;border-radius:5px;
-  padding:6px 11px;cursor:pointer;white-space:nowrap;
-  transition:background .14s,color .14s,border-color .14s}
-.pzd-pie button:hover{color:var(--fg);background:var(--hl)}
-.pzd-pie button.on{color:var(--gold);border-color:rgba(200,167,77,.45);background:rgba(200,167,77,.1)}
-/* Una salida ya usada no se esconde: se deja a la vista con su tilde, que es
-   lo que confirma que el archivo salio de verdad. */
-.pzd-pie button.usado{opacity:.45;cursor:default}
-.pzd-pie button.usado:hover{background:transparent;color:var(--fg2)}
-.pzd-bar .pzd-sis:hover{background:rgba(200,167,77,.12)}
-/* Se limita el ANCHO, no el alto: una media cancha es casi cuadrada -18,8
-   por 15,9- asi que a 860 px de ancho sale de 727 de alto y se come la
-   pantalla. Topeando el alto en cambio quedan dos franjas blancas a los
-   costados, porque el SVG conserva la proporcion igual. */
-.pzd-lienzo{background:#fff;padding:10px 12px 4px;line-height:0;
-  display:flex;justify-content:center}
-.pzd svg{width:100%;max-width:520px;height:auto;display:block;touch-action:none}
-.pzd-pie{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:9px 13px;background:var(--card2);border-top:1px solid var(--line);
-  font-size:12px;color:var(--fg3);min-height:17px}
-.pzd-nota{color:var(--gold);font-weight:600;text-align:right}
-.pzd-invite{margin:30px 0 0;font-size:15px;color:var(--fg2);text-align:center}
-.pzd-invite b{color:var(--gold)}
-/* Tres datos duros, no tres adjetivos: un numero que se puede contar
-   -siete sistemas, una tecla, cero pasos- dice mas que "rapido y facil". */
+/* Tres datos duros, no tres adjetivos: un momento, una tecla, cero pasos.
+   Algo que se puede contar dice mas que "rapido y facil". */
 .pzd-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:36px 0 0}
 /* text-align explicito: la seccion viene centrada, y un texto centrado con
    un borde pegado a la izquierda se lee como un error de maqueta */
@@ -271,13 +220,6 @@
 @media (max-width:720px){
   .pzd-tres{grid-template-columns:1fr;gap:16px;margin-top:28px}
   .pzd-tres div:hover{transform:none}
-}
-@media (max-width:720px){
-  .pzd-bar{gap:2px;padding:7px}
-  .pzd-bar button{padding:6px 8px;font-size:10px}
-  .pzd-bar .pzd-sep{display:none}
-  .pzd-pie{flex-direction:column;align-items:flex-start;gap:3px}
-  .pzd-nota{text-align:left}
 }
 
 /* La hoja exportada. Sin marco propio: la hoja YA es blanca sobre el fondo
@@ -1592,21 +1534,6 @@ html[lang="pt"] .minibook .mbt::after{content:"Ver o livro →"}
         <div><b>CERO PASOS</b><span>Del dibujo al PDF no hay exportación, ni conversión, ni espera. Apretás PDF y ya está en tu computadora.</span></div>
       </div>
 
-      <p class="pzd-invite rv2"><b>Dibujá un sistema en tres canchas.</b> Es la pizarra de verdad, no un video: los cinco están en cuerno, dibujá cómo sigue la jugada y llevatelo en PDF.</p>
-    </div>
-
-    <div class="pzd rv2" id="pzdemo">
-      <!-- La barra y el pie los dibuja pzdemo.js: las herramientas se apagan
-           en la cancha fija y las salidas se marcan al usarse, asi que
-           escribirlos aca seria tener dos versiones de lo mismo. La cancha de
-           abajo si queda en el HTML, de respaldo: si el script no carga se ve
-           una cancha y no un hueco. -->
-      <div class="pzd-bar"></div>
-      <div class="pzd-lienzo">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.9 -1.9 18.8 15.9" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pizarra táctica de prueba: media cancha con cinco jugadores que se pueden mover y trazos que se pueden dibujar."><rect x="-1.9" y="-1.9" width="18.8" height="15.9" fill="#ffffff"></rect><defs><clipPath id="pzdc"><rect x="-6" y="-6" width="20.04" height="27"></rect></clipPath></defs><g transform="matrix(0 1 1 0 0 0)"><g clip-path="url(#pzdc)"><rect x="0" y="0" width="28" height="15" fill="#ffffff"></rect><rect x="0" y="0" width="28" height="15" fill="none" stroke="#111111" stroke-width=".09"></rect><path d="M14 0V15" stroke="#111111" stroke-width=".07"></path><circle cx="14" cy="7.5" r="1.8" fill="none" stroke="#111111" stroke-width=".07"></circle><g><rect x="0" y="5.05" width="5.8" height="4.9" fill="transparent" stroke="none"></rect><path d="M0 5.05H5.8V9.95H0" stroke="#111111" stroke-width=".08" fill="none" stroke-linecap="round"></path><path d="M5.8 5.7A1.8 1.8 0 0 1 5.8 9.3" stroke="#111111" stroke-width=".08" fill="none" stroke-linecap="round"></path><path d="M5.8 5.7A1.8 1.8 0 0 0 5.8 9.3" stroke="#111111" stroke-width=".08" fill="none" stroke-linecap="round"></path><path d="M0 .9H2.99A6.75 6.75 0 0 1 2.99 14.1H0" stroke="#111111" stroke-width=".08" fill="none" stroke-linecap="round"></path><path d="M1.575 6.2A1.3 1.3 0 0 1 1.575 8.8" stroke="#111111" stroke-width=".08" fill="none" stroke-linecap="round"></path><path d="M2 4.84h0.07v.21h-0.07zM2 9.95h0.07v.21h-0.07zM2.3 4.84h0.08v.21h-0.08zM2.3 9.95h0.08v.21h-0.08zM3.21 4.84h0.12v.21h-0.12zM3.21 9.95h0.12v.21h-0.12zM4.17 4.84h0.12v.21h-0.12zM4.17 9.95h0.12v.21h-0.12zM5.14 4.84h0.12v.21h-0.12zM5.14 9.95h0.12v.21h-0.12z" fill="#111111" stroke="none"></path><path d="M1.2 6.6V8.4M1.2 7.5H1.35" stroke="#111111" stroke-width=".1" stroke-linecap="round"></path><circle cx="1.575" cy="7.5" r=".225" fill="none" stroke="#111" stroke-width=".1"></circle><path d="M8.43 0V.88M8.43 15V14.12" stroke="#111111" stroke-width=".08" fill="none" stroke-linecap="round"></path></g></g></g><g id="pzd-capa"></g></svg>
-      </div>
-      <div class="pzd-pie"></div>
-    </div>
 
     <div class="scr rv2">
       <img src="pb-cancha.jpg" width="1051" height="541" alt="La pizarra con un cuerno dibujado en blanco y negro: los cinco atacantes numerados, el que lleva la pelota marcado con un círculo, el dribbling y el bloqueo" loading="lazy" decoding="async">
@@ -2405,6 +2332,5 @@ if(window.__mx)window.buildMX(window.__mx[0],window.__mx[1]);
 })();
 </script>
 
-<script src="pzdemo.js" defer></script>
 
 </body></html>
