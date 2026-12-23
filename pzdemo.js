@@ -1198,15 +1198,27 @@ function previo(hasta){
 
 function cerrarPoly(guardar){
   if(!poly) return;
-  var q=poly.pts, t=poly.tipo; poly=null;
-  /* Dos puntos es el minimo: uno solo no es un trazo y se descarta sin
-     avisar, como hace el producto. */
-  if(guardar && q.length>1){
-    var v=mkView(P);
-    fr().t.push({id:uid(), tipo:t, de:null, curva:curva && q.length>2,
-                 p:q.map(function(z){return v.c(z[0],z[1]);})});
+  var q=poly.pts.slice(), t=poly.tipo; poly=null;
+
+  /* El cierre deja un punto encima del anterior -se cierra tocando el ultimo-
+     y ese punto doble le pega un codo al trazo justo antes de la punta. El
+     producto lo saca asi, por distancia y no por cantidad. */
+  while(q.length>2 && dist(q[q.length-1], q[q.length-2])<.3) q.pop();
+
+  /* Dos puntos y 60 cm de largo es el minimo del producto: menos que eso es
+     un clic que se fue de mano, no un trazo. Se descarta sin avisar. */
+  if(guardar && q.length>1 && plen(q)>=.6){
+    var v=mkView(P), nid=uid();
+    fr().t.push({id:nid, tipo:t, de:null, curva:curva && q.length>2,
+                 p:q.map(function(z){var c=v.c(z[0],z[1]); return [r2(c[0]), r2(c[1])];})});
+    /* TERMINADO EL TRAZO, VUELVE A MOVER, y queda elegido. Gino, sobre el
+       producto: «al momento que vos terminas de dibujar, yo quiero que
+       automaticamente se vuelva a mover». Lo que sigue a dibujar un recorrido
+       es casi siempre corregirlo, y asi las manijas ya estan ahi sin un clic
+       de por medio. Es la misma linea del Playbook. */
+    ST.tool='mover'; sel=nid;
   }
-  previo(); pintar();
+  previo(); pintarBarra(); pintar();
 }
 
 function enganchar(sv){
@@ -1260,6 +1272,13 @@ function enganchar(sv){
     previo(v.s(p[0],p[1]));
   });
   sv.addEventListener('dblclick', function(ev){
+    if(poly){ ev.preventDefault(); cerrarPoly(true); }
+  });
+  /* El clic derecho tambien lo cierra, como en el programa: es la salida
+     natural cuando ya pusiste el ultimo punto y no querias volver a tocarlo.
+     Se come el menu del navegador solo cuando hay un trazo abierto; si no,
+     el visitante pierde el menu de la pagina sin razon. */
+  sv.addEventListener('contextmenu', function(ev){
     if(poly){ ev.preventDefault(); cerrarPoly(true); }
   });
 }
