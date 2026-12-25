@@ -132,10 +132,16 @@ document.addEventListener('click', async ev => {
     // fetch, asi que el boton baja el archivo en vez de compartirlo: para subir
     // un reel a Instagram hay que pasar por la galeria del telefono igual.
     const u = `${c.rl}/${c.id}-reel.mp4`;
-    br.querySelector('video').src = u;
+    const v = br.querySelector('video');
     const b = br.querySelector('#igrb');
     b.href = u;
     b.setAttribute('download', `basingame-${c.id}.mp4`);
+    // El HTML se escribe ANTES de que el reel suba a la Release, asi que una
+    // subida fallida dejaria la nota ofreciendo un video que da 404. El aviso
+    // del publicador va a un log de /tmp que nadie lee, de modo que no sirve
+    // de red: si el video no carga, el bloque entero se esconde solo.
+    v.onerror = () => { br.hidden = true; };
+    v.src = u;
   }
   dlg.showModal();
 });
