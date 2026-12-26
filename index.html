@@ -354,6 +354,28 @@ html.wcarga body{overflow:hidden}
   .tiramq{overflow-x:auto}
   .tiramq .vias{animation:none}
 }
+
+/* ── la franja del demo de 10 dias ──────────────────────────────────
+   Va ARRIBA del formulario que ya existe, no en lugar de nada. Usa
+   .eyebrow y .btn de la web, no una escala propia. Lo que promete es
+   lo que el sistema ya sabe hacer: una cuenta con vencimiento, que se
+   retira sola -como paso con La Union de Colon-.                     */
+.demo10{border-top:1px solid var(--line);background:var(--bg2)}
+.demo10 .wrap{max-width:1020px;margin:auto;padding:58px 24px 54px}
+.demo10 h2{margin:0;font-size:clamp(30px,4.2vw,50px);line-height:1.04;font-weight:800;
+  letter-spacing:-.035em;color:var(--fg)}
+.demo10 h2 b{color:var(--gold);font-weight:800}
+.demo10 .baj{margin:16px 0 0;max-width:62ch;font-size:16.5px;line-height:1.62;color:var(--fg2)}
+.demo10 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:16px;margin:30px 0 0;padding:0;list-style:none}
+.demo10 .tres li{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:20px 20px 18px}
+.demo10 .tres b{display:block;font:500 11px/1 var(--display);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.demo10 .tres span{display:block;font-size:15px;line-height:1.55;color:var(--fg2)}
+.demo10 .pata{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:30px}
+.demo10 .fino{margin:0;font-size:13px;line-height:1.5;color:var(--fg3);max-width:46ch}
+@media (max-width:640px){.demo10 .wrap{padding:44px 20px 42px}}
 </style><link rel="stylesheet" href="lince.css">
 </head><script>document.documentElement.classList.add("wcarga")</script>
 <body>
@@ -1975,7 +1997,27 @@ html[lang="pt"] .minibook .mbt::after{content:"Ver o livro →"}
     <p>La estructura que necesitás ya existe. Ahora está disponible para vos.</p>
     <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/593978939137?text=Hola%2C%20quiero%20agendar%20la%20llamada%20gratuita%20de%20diagn%C3%B3stico">Agendá tu primera llamada gratuita de diagnóstico</a>
   </div></div>
-</section><section id="contacto">
+</section>
+<section class="demo10" id="demo10" aria-labelledby="demo10-t">
+  <div class="wrap">
+    <div class="eyebrow">Prueba sin costo</div>
+    <h2 id="demo10-t">10 d&iacute;as con el tablero de <b>tu club</b></h2>
+    <p class="baj">No es una demo con los datos de otro equipo. Armamos el dashboard de tu club
+      &mdash;tu plantel, tus partidos, tus n&uacute;meros&mdash; y lo ten&eacute;s diez d&iacute;as
+      para usarlo con tu cuerpo t&eacute;cnico.</p>
+    <ul class="tres">
+      <li><b>Es tuyo</b><span>Tus jugadores y tus partidos, no un ejemplo. Lo mismo que ve un club que paga.</span></li>
+      <li><b>Se actualiza solo</b><span>Cada noche entran los datos oficiales de la fecha. No hay que cargar nada a mano.</span></li>
+      <li><b>Sin tarjeta</b><span>No se pide ning&uacute;n dato de pago. A los diez d&iacute;as la cuenta se cierra sola.</span></li>
+    </ul>
+    <div class="pata">
+      <a class="btn gold" href="#form">Pedir los 10 d&iacute;as</a>
+      <p class="fino">Disponible para clubes de Liga Nacional y La Liga Argentina,
+        que son las dos competencias que la plataforma procesa cada noche.</p>
+    </div>
+  </div>
+</section>
+<section id="contacto">
   <div class="wrap">
     <div class="contact">
       <div class="rv"><div class="eyebrow">Contacto</div><h2>Pedí una demo para tu equipo</h2><p class="lead">Contanos en qué liga trabajás y qué necesitás resolver. Te respondemos con una demo a medida.</p>
