@@ -301,9 +301,63 @@
 html.wcarga .vista{visibility:hidden}
 html.wcarga body{overflow:hidden}
 
+
+/* ── grano de pelicula ─────────────────────────────────────────────
+   Medido el 26/12: la web no tenia NINGUNA textura, y una superficie
+   plana se nota de lejos (el mismo hallazgo de las placas). El tile es
+   de 200 px y va al 8% dentro del SVG por 0.4 de capa = ~3% efectivo.
+   z-index 90: encima del contenido, debajo de cualquier modal futuro,
+   y con pointer-events:none no intercepta un solo clic.
+   En modo claro baja a la mitad, porque sobre fondo claro el grano se
+   ve el doble.                                                        */
+.grano-pagina{position:fixed;inset:0;z-index:90;pointer-events:none;
+  opacity:.40;background-size:200px 200px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E")}
+/*  el claro llega por dos caminos: forzado con el boton, o por el sistema  */
+:root[data-theme="light"] .grano-pagina{opacity:.20}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .grano-pagina{opacity:.20}
+}
+@media print{.grano-pagina{display:none}}
+
+/* ── tira de escudos ───────────────────────────────────────────────
+   Contenido NUEVO: la seccion "ligas" muestra las 6 ligas, pero
+   ningun club. Los 52 escudos van a 40 px de alto -el mas grande que
+   hay mide 144, asi que ninguno se agranda- y el rotulo dice lo que
+   es cierto: son los equipos que se procesan, no clientes.
+   El grupo va DOS veces y el track viaja hasta -50%; cada grupo lleva
+   su hueco final como padding-right, o la vuelta tiene costura.      */
+.tiraclubes{padding:30px 0 34px;border-top:1px solid var(--line);background:var(--bg)}
+.tiraclubes .rot{text-align:center;font:600 11.5px/1 var(--body);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--fg3);margin:0 0 20px}
+.tiramq{overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tiramq .vias{display:flex;width:max-content;animation:tiracorre var(--dur,110s) linear infinite}
+.tiramq .lote{display:flex;align-items:center;flex:none;gap:56px;padding-right:56px}
+.tiramq .lote img{height:40px;width:auto;object-fit:contain;opacity:.62;
+  transition:opacity .3s ease,transform .3s ease}
+.tiramq .lote img:hover{opacity:1;transform:scale(1.12)}
+.tiramq:hover .vias{animation-play-state:paused}
+@keyframes tiracorre{to{transform:translateX(-50%)}}
+/*  sobre fondo claro los escudos quedan lavados al 62%: suben a 82  */
+:root[data-theme="light"] .tiramq .lote img{opacity:.82}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .tiramq .lote img{opacity:.82}
+}
+@media (max-width:768px){
+  .tiraclubes{padding:24px 0 26px}
+  .tiramq .lote{gap:36px;padding-right:36px}
+  .tiramq .lote img{height:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tiramq{overflow-x:auto}
+  .tiramq .vias{animation:none}
+}
 </style><link rel="stylesheet" href="lince.css">
 </head><script>document.documentElement.classList.add("wcarga")</script>
 <body>
+<div class="grano-pagina" aria-hidden="true"></div>
 <meta charset="utf-8">
 <title>BASINGAME Analytics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1505,7 +1559,9 @@ html[lang="pt"] .minibook .mbt::after{content:"Ver o livro →"}
     </div>
     <p class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>¿Querés ver tu equipo o tu liga completa? Escribinos y te abrimos un demo con tus datos.</p>
   </div>
-</section><section id="beneficios" style="background:var(--bg2)">
+</section>
+<section class="tiraclubes" aria-label="Equipos que procesa la plataforma"><p class="rot">Los equipos que se procesan cada noche</p><div class="tiramq"><div class="vias"><div class="lote"><img loading="lazy" decoding="async" src="escudos/AMANCAY_LR.png" alt="Amancay (LR)"><img loading="lazy" decoding="async" src="escudos/ARGENTINO_J.png" alt="Argentino (J)"><img loading="lazy" decoding="async" src="escudos/ATENAS_C.png" alt="Atenas (C)"><img loading="lazy" decoding="async" src="escudos/BARRIO_JARDIN_T.png" alt="Barrio Jardin (T)"><img loading="lazy" decoding="async" src="escudos/BARRIO_PARQUE.png" alt="Barrio Parque"><img loading="lazy" decoding="async" src="escudos/BOCA.png" alt="Boca"><img loading="lazy" decoding="async" src="escudos/BOCHAS_CC.png" alt="Bochas (CC)"><img loading="lazy" decoding="async" src="escudos/CENTENARIO_VT.png" alt="Centenario (VT)"><img loading="lazy" decoding="async" src="escudos/CENTRAL_ENTRERRIANO.png" alt="Central Entrerriano"><img loading="lazy" decoding="async" src="escudos/CICLISTA_J.png" alt="Ciclista (J)"><img loading="lazy" decoding="async" src="escudos/COMUNICACIONES.png" alt="Comunicaciones"><img loading="lazy" decoding="async" src="escudos/DEP_NORTE.png" alt="Dep Norte"><img loading="lazy" decoding="async" src="escudos/DEP_VIEDMA.png" alt="Dep Viedma"><img loading="lazy" decoding="async" src="escudos/EL_CEIBO_SF.png" alt="El Ceibo (SF)"><img loading="lazy" decoding="async" src="escudos/FERRO.png" alt="Ferro"><img loading="lazy" decoding="async" src="escudos/GIMNASIA_CR.png" alt="Gimnasia (CR)"><img loading="lazy" decoding="async" src="escudos/GIMNASIA_LP.png" alt="Gimnasia (LP)"><img loading="lazy" decoding="async" src="escudos/HINDU_C.png" alt="Hindu (C)"><img loading="lazy" decoding="async" src="escudos/INDEPENDIENTE_O.png" alt="Independiente (O)"><img loading="lazy" decoding="async" src="escudos/INDEPENDIENTE_SDE.png" alt="Independiente Sde"><img loading="lazy" decoding="async" src="escudos/INSTITUTO.png" alt="Instituto"><img loading="lazy" decoding="async" src="escudos/JUJUY_BASQUET.png" alt="Jujuy Basquet"><img loading="lazy" decoding="async" src="escudos/LANUS.png" alt="Lanus"><img loading="lazy" decoding="async" src="escudos/LA_UNION_C.png" alt="La Union (C)"><img loading="lazy" decoding="async" src="escudos/LA_UNION_FSA.png" alt="La Union Fsa"><img loading="lazy" decoding="async" src="escudos/MITRE_POSADAS.png" alt="Mitre Posadas"><img loading="lazy" decoding="async" src="escudos/OBERA.png" alt="Obera"><img loading="lazy" decoding="async" src="escudos/OLIMPICO_LB.png" alt="Olimpico (LB)"><img loading="lazy" decoding="async" src="escudos/PENAROL_MDP.png" alt="Penarol Mdp"><img loading="lazy" decoding="async" src="escudos/PERGAMINO_BASQUET.png" alt="Pergamino Basquet"><img loading="lazy" decoding="async" src="escudos/PICO_FC.png" alt="Pico (FC)"><img loading="lazy" decoding="async" src="escudos/PLATENSE.png" alt="Platense"><img loading="lazy" decoding="async" src="escudos/PROVINCIAL_R.png" alt="Provincial (R)"><img loading="lazy" decoding="async" src="escudos/QUILMES_MDP.png" alt="Quilmes Mdp"><img loading="lazy" decoding="async" src="escudos/QUIMSA.png" alt="Quimsa"><img loading="lazy" decoding="async" src="escudos/RACING_A.png" alt="Racing (A)"><img loading="lazy" decoding="async" src="escudos/RACING_CH.png" alt="Racing (CH)"><img loading="lazy" decoding="async" src="escudos/REGATAS_C.png" alt="Regatas (C)"><img loading="lazy" decoding="async" src="escudos/REGATAS_SN.png" alt="Regatas (SN)"><img loading="lazy" decoding="async" src="escudos/RIACHUELO_LR.png" alt="Riachuelo (LR)"><img loading="lazy" decoding="async" src="escudos/RIVER.png" alt="River"><img loading="lazy" decoding="async" src="escudos/ROCAMORA.png" alt="Rocamora"><img loading="lazy" decoding="async" src="escudos/SALTA_BASKET.png" alt="Salta Basket"><img loading="lazy" decoding="async" src="escudos/SANTA_PAULA_G.png" alt="Santa Paula (G)"><img loading="lazy" decoding="async" src="escudos/SAN_ISIDRO.png" alt="San Isidro"><img loading="lazy" decoding="async" src="escudos/SAN_LORENZO.png" alt="San Lorenzo"><img loading="lazy" decoding="async" src="escudos/SAN_MARTIN_C.png" alt="San Martin (C)"><img loading="lazy" decoding="async" src="escudos/SP_SUARDI.png" alt="Sp Suardi"><img loading="lazy" decoding="async" src="escudos/UNION_MDP.png" alt="Union Mdp"><img loading="lazy" decoding="async" src="escudos/UNION_SF.png" alt="Union (SF)"><img loading="lazy" decoding="async" src="escudos/VILLA_MITRE_BB.png" alt="Villa Mitre (BB)"><img loading="lazy" decoding="async" src="escudos/VILLA_SAN_MARTIN.png" alt="Villa San Martin"></div><div class="lote" aria-hidden="true"><img loading="lazy" decoding="async" src="escudos/AMANCAY_LR.png" alt="Amancay (LR)"><img loading="lazy" decoding="async" src="escudos/ARGENTINO_J.png" alt="Argentino (J)"><img loading="lazy" decoding="async" src="escudos/ATENAS_C.png" alt="Atenas (C)"><img loading="lazy" decoding="async" src="escudos/BARRIO_JARDIN_T.png" alt="Barrio Jardin (T)"><img loading="lazy" decoding="async" src="escudos/BARRIO_PARQUE.png" alt="Barrio Parque"><img loading="lazy" decoding="async" src="escudos/BOCA.png" alt="Boca"><img loading="lazy" decoding="async" src="escudos/BOCHAS_CC.png" alt="Bochas (CC)"><img loading="lazy" decoding="async" src="escudos/CENTENARIO_VT.png" alt="Centenario (VT)"><img loading="lazy" decoding="async" src="escudos/CENTRAL_ENTRERRIANO.png" alt="Central Entrerriano"><img loading="lazy" decoding="async" src="escudos/CICLISTA_J.png" alt="Ciclista (J)"><img loading="lazy" decoding="async" src="escudos/COMUNICACIONES.png" alt="Comunicaciones"><img loading="lazy" decoding="async" src="escudos/DEP_NORTE.png" alt="Dep Norte"><img loading="lazy" decoding="async" src="escudos/DEP_VIEDMA.png" alt="Dep Viedma"><img loading="lazy" decoding="async" src="escudos/EL_CEIBO_SF.png" alt="El Ceibo (SF)"><img loading="lazy" decoding="async" src="escudos/FERRO.png" alt="Ferro"><img loading="lazy" decoding="async" src="escudos/GIMNASIA_CR.png" alt="Gimnasia (CR)"><img loading="lazy" decoding="async" src="escudos/GIMNASIA_LP.png" alt="Gimnasia (LP)"><img loading="lazy" decoding="async" src="escudos/HINDU_C.png" alt="Hindu (C)"><img loading="lazy" decoding="async" src="escudos/INDEPENDIENTE_O.png" alt="Independiente (O)"><img loading="lazy" decoding="async" src="escudos/INDEPENDIENTE_SDE.png" alt="Independiente Sde"><img loading="lazy" decoding="async" src="escudos/INSTITUTO.png" alt="Instituto"><img loading="lazy" decoding="async" src="escudos/JUJUY_BASQUET.png" alt="Jujuy Basquet"><img loading="lazy" decoding="async" src="escudos/LANUS.png" alt="Lanus"><img loading="lazy" decoding="async" src="escudos/LA_UNION_C.png" alt="La Union (C)"><img loading="lazy" decoding="async" src="escudos/LA_UNION_FSA.png" alt="La Union Fsa"><img loading="lazy" decoding="async" src="escudos/MITRE_POSADAS.png" alt="Mitre Posadas"><img loading="lazy" decoding="async" src="escudos/OBERA.png" alt="Obera"><img loading="lazy" decoding="async" src="escudos/OLIMPICO_LB.png" alt="Olimpico (LB)"><img loading="lazy" decoding="async" src="escudos/PENAROL_MDP.png" alt="Penarol Mdp"><img loading="lazy" decoding="async" src="escudos/PERGAMINO_BASQUET.png" alt="Pergamino Basquet"><img loading="lazy" decoding="async" src="escudos/PICO_FC.png" alt="Pico (FC)"><img loading="lazy" decoding="async" src="escudos/PLATENSE.png" alt="Platense"><img loading="lazy" decoding="async" src="escudos/PROVINCIAL_R.png" alt="Provincial (R)"><img loading="lazy" decoding="async" src="escudos/QUILMES_MDP.png" alt="Quilmes Mdp"><img loading="lazy" decoding="async" src="escudos/QUIMSA.png" alt="Quimsa"><img loading="lazy" decoding="async" src="escudos/RACING_A.png" alt="Racing (A)"><img loading="lazy" decoding="async" src="escudos/RACING_CH.png" alt="Racing (CH)"><img loading="lazy" decoding="async" src="escudos/REGATAS_C.png" alt="Regatas (C)"><img loading="lazy" decoding="async" src="escudos/REGATAS_SN.png" alt="Regatas (SN)"><img loading="lazy" decoding="async" src="escudos/RIACHUELO_LR.png" alt="Riachuelo (LR)"><img loading="lazy" decoding="async" src="escudos/RIVER.png" alt="River"><img loading="lazy" decoding="async" src="escudos/ROCAMORA.png" alt="Rocamora"><img loading="lazy" decoding="async" src="escudos/SALTA_BASKET.png" alt="Salta Basket"><img loading="lazy" decoding="async" src="escudos/SANTA_PAULA_G.png" alt="Santa Paula (G)"><img loading="lazy" decoding="async" src="escudos/SAN_ISIDRO.png" alt="San Isidro"><img loading="lazy" decoding="async" src="escudos/SAN_LORENZO.png" alt="San Lorenzo"><img loading="lazy" decoding="async" src="escudos/SAN_MARTIN_C.png" alt="San Martin (C)"><img loading="lazy" decoding="async" src="escudos/SP_SUARDI.png" alt="Sp Suardi"><img loading="lazy" decoding="async" src="escudos/UNION_MDP.png" alt="Union Mdp"><img loading="lazy" decoding="async" src="escudos/UNION_SF.png" alt="Union (SF)"><img loading="lazy" decoding="async" src="escudos/VILLA_MITRE_BB.png" alt="Villa Mitre (BB)"><img loading="lazy" decoding="async" src="escudos/VILLA_SAN_MARTIN.png" alt="Villa San Martin"></div></div></div></section>
+<section id="beneficios" style="background:var(--bg2)">
   <div class="wrap">
     <div class="head rv"><div class="eyebrow">Beneficios</div><h2>Lo que obtenés con BASINGAME</h2><p class="lead">Un club organizado proyecta credibilidad hacia jugadores, familias, sponsors y dirigentes.</p></div>
     <div class="bn4"><div class="card rv"><h3>Planificación deportiva completa</h3><p>Calendario, macrociclo y modelo de planificación para todas las categorías.</p></div><div class="card rv"><h3>Desarrollo individualizado de jugadores</h3><p>Evaluación y seguimiento de cada jugador.</p></div><div class="card rv"><h3>Capacitación continua de entrenadores</h3><p>Tu cuerpo técnico deja de trabajar aislado.</p></div><div class="card rv"><h3>Estructura institucional del club</h3><p>Filosofía de juego e identidad que se sostienen en el tiempo.</p></div></div>
@@ -2332,4 +2388,29 @@ if(window.__mx)window.buildMX(window.__mx[0],window.__mx[1]);
 </script>
 
 
+<script>
+/*  la tira de escudos: la velocidad se fija en pixeles por segundo, no en
+    segundos de vuelta, porque en el telefono el lote mide bastante menos
+    -los escudos bajan de 40 a 32 px y el hueco de 56 a 36- y con una
+    duracion fija se arrastraria. 46 px/s: se lee sin marear.             */
+(function(){
+  var mq = document.querySelector('.tiramq'); if (!mq) return;
+  var lote = mq.querySelector('.lote'), vias = mq.querySelector('.vias');
+  function ritmo(){
+    var w = lote.getBoundingClientRect().width;
+    if (w > 0) vias.style.setProperty('--dur', Math.round(w / 46) + 's');
+  }
+  //  esperar a que los escudos carguen, o el ancho del lote miente
+  var ims = lote.querySelectorAll('img'), faltan = ims.length;
+  if (!faltan) return ritmo();
+  ims.forEach(function(im){
+    if (im.complete) { if (!--faltan) ritmo(); }
+    else { im.addEventListener('load', function(){ if (!--faltan) ritmo(); });
+           im.addEventListener('error', function(){ if (!--faltan) ritmo(); }); }
+  });
+  var espera; addEventListener('resize', function(){
+    clearTimeout(espera); espera = setTimeout(ritmo, 180);
+  }, {passive:true});
+})();
+</script>
 </body></html>
