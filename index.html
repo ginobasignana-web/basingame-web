@@ -376,6 +376,12 @@ html.wcarga body{overflow:hidden}
 .demo10 .pata{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:30px}
 .demo10 .fino{margin:0;font-size:13px;line-height:1.5;color:var(--fg3);max-width:46ch}
 @media (max-width:640px){.demo10 .wrap{padding:44px 20px 42px}}
+
+/* el aviso del formulario: texto, no solo color */
+.f-err{margin:0 0 12px;padding:11px 13px;border-radius:7px;font-size:13.5px;line-height:1.45;
+  color:var(--red);background:color-mix(in srgb,var(--red) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--red) 36%,transparent)}
+.f-err[hidden]{display:none}
 </style><link rel="stylesheet" href="lince.css">
 </head><script>document.documentElement.classList.add("wcarga")</script>
 <body>
@@ -2031,7 +2037,7 @@ html[lang="pt"] .minibook .mbt::after{content:"Ver o livro →"}
         <label for="f-c">Club o institución<input id="f-c" type="text" placeholder="Equipo, federación o agencia"></label>
         <label for="f-l">Interés<select id="f-l"><option>Liga Nacional</option><option>La Liga Argentina</option><option>NBB Caixa (Brasil)</option><option>LNBP (México)</option><option>Liga Uruguaya</option><option>Liga de Mongolia</option><option>Coordinación deportiva remota</option><option>Otra</option></select></label>
         <label for="f-m">Mensaje<textarea id="f-m" placeholder="Contanos qué necesitás"></textarea></label>
-        <button class="btn gold" type="submit" id="f-wa" style="justify-content:center;width:100%">Enviar por WhatsApp</button>
+        <p class="f-err" id="f-err" role="alert" hidden></p><button class="btn gold" type="submit" id="f-wa" style="justify-content:center;width:100%">Enviar por WhatsApp</button>
         <p class="ok" id="ok" role="status">Se abrirá WhatsApp con el mensaje ya armado.</p>
       </form>
     </div>
@@ -2299,13 +2305,34 @@ if(window.__mx)window.buildMX(window.__mx[0],window.__mx[1]);
     en:{hi:'Hello Gino, I am ',club:'from ',int:'I am interested in: '},
     pt:{hi:'Olá Gino, sou ',club:'do clube/instituição ',int:'Tenho interesse em: '}};
   function f$(id){return f.querySelector('#'+id)}
+  /*  Antes solo se validaba el nombre, y el unico aviso era el borde
+      rojo: quien no distingue el rojo, o usa lector de pantalla, no se
+      enteraba de que faltaba. Ahora el club tambien es obligatorio
+      -sin el no se puede armar el tablero del demo- y el aviso es un
+      texto, ademas del color.                                        */
+  var AVISO={
+    es:{n:'Pon&eacute; tu nombre para que sepamos con qui&eacute;n hablamos.',
+        c:'Decinos de qu&eacute; club sos: lo necesitamos para armar tu tablero.'},
+    en:{n:'Enter your name so we know who we are talking to.',
+        c:'Tell us your club: we need it to build your dashboard.'},
+    pt:{n:'Escreva o seu nome para sabermos com quem falamos.',
+        c:'Diga-nos de que clube &eacute;: precisamos para montar o seu painel.'}};
+  var caja=document.getElementById('f-err');
+  function limpiar(el){el.style.borderColor='';el.removeAttribute('aria-invalid')}
+  function fallar(el,txt){
+    el.setAttribute('aria-invalid','true');el.style.borderColor='var(--red)';
+    if(caja){caja.innerHTML=txt;caja.hidden=false}
+    el.focus();
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var n=f$('f-n'),c=f$('f-c'),l=f$('f-l'),m=f$('f-m');
-    n.style.borderColor='';n.removeAttribute('aria-invalid');
-    if(!n.value.trim()){n.focus();n.setAttribute('aria-invalid','true');n.style.borderColor='var(--red)';return}
+    limpiar(n);limpiar(c);if(caja){caja.hidden=true;caja.textContent=''}
+    var A=AVISO[document.documentElement.lang]||AVISO.es;
+    if(!n.value.trim()){fallar(n,A.n);return}
+    if(!c.value.trim()){fallar(c,A.c);return}
     var t=TPL[document.documentElement.lang]||TPL.es;
-    var parts=[t.hi+n.value.trim()+(c.value.trim()?' ('+t.club+c.value.trim()+')':'')+'.',t.int+l.options[l.selectedIndex].text+'.'];
+    var parts=[t.hi+n.value.trim()+' ('+t.club+c.value.trim()+')'+'.',t.int+l.options[l.selectedIndex].text+'.'];
     if(m.value.trim())parts.push(m.value.trim());
     window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(parts.join('\n')),'_blank','noopener');
   });
