@@ -2292,7 +2292,14 @@ if(window.__mx)window.buildMX(window.__mx[0],window.__mx[1]);
   document.querySelectorAll('.lg-b').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'),true)})});
   window.BG_LANG={set:setLang};
   var s=null;try{s=localStorage.getItem('bg_lang')}catch(e){}
-  if(!s){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'es').toLowerCase();s=nl.indexOf('pt')===0?'pt':nl.indexOf('en')===0?'en':'es'}
+  /* SIEMPRE abre en castellano. Antes miraba navigator.language, asi que a
+     quien tuviera el navegador en ingles -que es comun aca- la web le abria
+     en ingles, con el menu traducido y partes del cuerpo todavia en
+     castellano. Gino, 27/12: "esta bien que este la opcion de ingles y el
+     portugues, pero creo que siempre abre en espanol, que eso esta bueno,
+     que vengan predeterminados asi". El que elige otro idioma con la
+     bandera lo conserva, porque esa eleccion si queda en localStorage. */
+  if(!s)s='es';
   document.querySelectorAll('.lg-b').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===s?'true':'false')});
   if(s!=='es')setLang(s,false);
 })();
