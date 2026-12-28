@@ -2,3 +2,4 @@
 # Los reels viven en la Release "media", no acá: un mp4 commiteado se queda en
 # el historial de git para siempre y a tres por noche son ~125 MB al mes.
 noticias/img/*-reel.mp4
+index.html.antes_i18n_demo
